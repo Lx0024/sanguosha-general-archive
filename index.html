@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="三国杀玩家自制武将卡图鉴，收录两百余张武将卡面，可按名称、版本与标签检索。"
+    />
+    <meta name="theme-color" content="#171414" />
+    <meta property="og:title" content="三国杀武将藏馆" />
+    <meta
+      property="og:description"
+      content="两百余席自制武将，纳入一册。搜索、筛选并查看高清卡面。"
+    />
+    <meta property="og:type" content="website" />
+    <title>三国杀武将藏馆</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#archive">跳到武将名录</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="返回武将藏馆首页">
+        <span class="brand-seal" aria-hidden="true">将</span>
+        <span class="brand-copy">
+          <strong>武将藏馆</strong>
+          <small>SANGUOSHA ARCHIVE</small>
+        </span>
+      </a>
+      <a class="header-link" href="#about">馆藏说明</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-rings" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span>
+            玩家自制 · 武将图像档案
+          </p>
+          <h1 id="page-title">
+            三国杀
+            <span>武将藏馆</span>
+          </h1>
+          <p class="hero-intro">
+            两百余席，纳入一册。循名而索，依版本而览，<br />
+            点开卡面，重读每一道技能与注脚。
+          </p>
+        </div>
+
+        <dl class="hero-stats" aria-label="馆藏统计">
+          <div>
+            <dt>武将</dt>
+            <dd id="hero-count">—</dd>
+          </div>
+          <div>
+            <dt>版本标签</dt>
+            <dd id="hero-tag-count">—</dd>
+          </div>
+          <div>
+            <dt>最后整理</dt>
+            <dd>2026.12</dd>
+          </div>
+        </dl>
+
+        <div class="hero-scroll" aria-hidden="true">
+          <span>SCROLL TO ARCHIVE</span>
+          <i></i>
+        </div>
+      </section>
+
+      <section class="archive" id="archive" aria-labelledby="archive-title">
+        <div class="archive-topline">
+          <div>
+            <p class="section-kicker">THE ROSTER</p>
+            <h2 id="archive-title">武将名录</h2>
+          </div>
+          <p class="archive-note">
+            所有资料以卡面为准<br />
+            同名武将可能对应不同版本
+          </p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-box" for="search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索武将、称号、原文件名或版本…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              class="search-clear"
+              id="search-clear"
+              type="button"
+              aria-label="清空搜索"
+              hidden
+            >
+              ×
+            </button>
+          </label>
+
+          <div class="filter-block">
+            <span class="filter-label">按版本</span>
+            <div class="filter-track" id="filter-track" aria-label="版本筛选"></div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="result-summary" aria-live="polite">正在展开名录…</p>
+          <label class="sort-control" for="sort-select">
+            <span>排列</span>
+            <select id="sort-select">
+              <option value="source">原始顺序</option>
+              <option value="name">名称顺序</option>
+              <option value="date">最近加入</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card-grid" id="card-grid" aria-label="武将卡列表"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">未</span>
+          <h3>名录中暂未寻见</h3>
+          <p>换一个武将名，或清除当前版本标签再试。</p>
+          <button type="button" id="reset-filters">重置筛选</button>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-mark" aria-hidden="true">藏</div>
+        <div>
+          <p class="section-kicker">ABOUT THIS COLLECTION</p>
+          <h2 id="about-title">馆藏说明</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            本站用于整理、浏览与分享玩家自制三国杀武将卡，不隶属于任何官方机构。
+            卡面中的名称、体力、技能和版本信息均以图片本身为准。
+          </p>
+          <p>
+            为保证 GitHub Pages 访问速度，原图经过等比压缩；页面中的高清卡面已足够查看技能文字。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>三国杀武将藏馆 · 玩家自制资料归档</p>
+      <p>非官方内容 / FAN-MADE ARCHIVE</p>
+    </footer>
+
+    <dialog class="card-dialog" id="card-dialog" aria-labelledby="dialog-name">
+      <div class="dialog-shell">
+        <button
+          class="dialog-close"
+          id="dialog-close"
+          type="button"
+          aria-label="关闭卡面"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="dialog-main">
+          <figure class="dialog-figure">
+            <a id="dialog-image-link" href="#" target="_blank" rel="noopener">
+              <img id="dialog-image" src="" alt="" />
+            </a>
+            <figcaption>点击卡面可在新页面查看原尺寸</figcaption>
+          </figure>
+
+          <article class="dialog-info">
+            <p class="dialog-index" id="dialog-index"></p>
+            <h2 id="dialog-name"></h2>
+            <p class="dialog-title" id="dialog-title"></p>
+            <p class="dialog-note" id="dialog-note" hidden></p>
+            <div class="dialog-tags" id="dialog-tags"></div>
+
+            <dl class="dialog-meta">
+              <div>
+                <dt>图像尺寸</dt>
+                <dd id="dialog-size"></dd>
+              </div>
+              <div>
+                <dt>收录日期</dt>
+                <dd id="dialog-date"></dd>
+              </div>
+              <div>
+                <dt>原始文件</dt>
+                <dd id="dialog-source"></dd>
+              </div>
+            </dl>
+
+            <div class="dialog-attachments" id="dialog-attachments" hidden>
+              <p>附属标记</p>
+              <div id="attachment-list"></div>
+            </div>
+
+            <div class="dialog-actions">
+              <a class="primary-action" id="dialog-download" href="#" download>
+                下载高清卡面
+              </a>
+              <button class="secondary-action" id="copy-link" type="button">
+                复制此页链接
+              </button>
+            </div>
+
+            <div class="dialog-nav">
+              <button id="previous-card" type="button">
+                <span aria-hidden="true">←</span>
+                上一位
+              </button>
+              <button id="next-card" type="button">
+                下一位
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <p class="noscript-note">需要启用 JavaScript 才能浏览武将图鉴。</p>
+    </noscript>
+
+    <script src="./data/generals.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

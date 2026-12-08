@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#b63a31"/>
+  <rect x="5" y="5" width="54" height="54" rx="4" fill="none" stroke="#f1e7d5" stroke-width="2" opacity=".8"/>
+  <text x="32" y="44" fill="#fff3df" font-family="KaiTi,STKaiti,serif" font-size="39" text-anchor="middle">将</text>
+</svg>
